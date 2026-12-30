@@ -25,17 +25,18 @@ h1{
 #gallery{
     display:grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 32px 16px;
-    max-width: 900px;
+    gap: 64px 32px;
+    max-width: 1000px;
     margin:auto;
-    padding: 24px;
+    padding: 48px;
+
 }
 .frame
 {
 
     aspect-ratio: 3/4;
     background: 
-    url("pill2.png") center/calc(100% - 30px) calc(100% - 30px) no-repeat,
+    url("pill2.png") center/calc(100% - 15px) calc(100% - 15px) no-repeat,
     url("pill.png") center/cover no-repeat;
     display: flex;
     align-items: center;
@@ -72,4 +73,36 @@ h1{
 {
     transform: scale(1.05);
     transition: transform 0.3s;
+}
+#gallery{
+    display:grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 80px 100px;
+    max-width:1100px;
+}
+.frame{
+    border: 3px solid white;
+}
+.card
+{
+    transition: transform 0.4s, opacity 0.4s,filter 0.4s;
+}
+#gallery:has(.card:hover) .card:not(:hover)
+{
+    opacity: 0.45;
+}
+#gallery .card:hover
+{
+transform:translateY(-12px); filter: drop-shadow(0 20px 25px rgb(0 0 0/0.5));
+}
+.card 
+{
+    animation: appear linear both; animation-timeline: view(); animation-range: entry 0% entry 60%;
+}
+@keyframes appear
+{
+    from{
+        translate: 0 60px; 
+        scale: 0.92;
+    }
 }
