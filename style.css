@@ -1,0 +1,75 @@
+* 
+{
+    box-sizing: border-box;
+}
+body{
+    margin:0;
+    background-image: url("noise.png");
+    color: white;
+    font-family: "orelega one",serif;
+    text-align:center;
+}
+header{
+    min-height:100vh;
+    display:grid;
+    place-items: center;
+}
+h1{
+    margin:0;
+    font-size: clamp(4rem, 18vw, 12rem);
+    background: url("h1bg.jpg") center/cover;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+#gallery{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 32px 16px;
+    max-width: 900px;
+    margin:auto;
+    padding: 24px;
+}
+.frame
+{
+
+    aspect-ratio: 3/4;
+    background: 
+    url("pill2.png") center/calc(100% - 30px) calc(100% - 30px) no-repeat,
+    url("pill.png") center/cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.pill
+{
+    height:50px;
+    width: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: url("pill.png");
+    border-radius: 50%/80%;
+    padding:6px;
+    margin-inline:auto;
+}
+.more{
+    background:none;
+    border: 0;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+#add{
+    margin: 32px;
+    padding: 8px 32px;
+    font: bold 1.5rem Georgia,serif;
+    border:0;
+    background: url("pill.png");
+    cursor: pointer;
+}
+.card:hover
+{
+    transform: scale(1.05);
+    transition: transform 0.3s;
+}
